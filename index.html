@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadə Mobil UI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 380px;
+            margin: 60px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .page input,
+        .page button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        button {
+            border: none;
+            background: #2196f3;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        
+    </style>
+</head>
+
+<body>
+
+    <div id="login" class="page">
+        <h2>Tətbiqə daxil ol</h2>
+        <input type="text" id="user" placeholder="İstifadəçi adı">
+        <input type="password" id="pass" placeholder="Şifrə">
+        <button id="loginBtn">Daxil ol</button>
+    </div>
+
+    <div id="home" class="page hidden">
+        <h2>Əsas menyu</h2>
+        <button id="info">Məlumatlar</button>
+        <button>Tənzimləmələr</button>
+        <button id="logout">Çıxış</button>
+    </div>
+
+    <div id="infoDiv" class="page hidden">
+        <h2>
+            Məlumatlar
+        </h2>
+
+        <p class="username">
+            İstifadəçi adı:
+        </p>
+
+        <p class="password">
+            Şifrə:
+        </p>
+    </div>
+
+    <script>
+        const loginBtn = document.getElementById("loginBtn");
+        const logoutBtn = document.getElementById("logout");
+        const loginPage = document.getElementById("login");
+        const homePage = document.getElementById("home");
+        const inputs = document.querySelectorAll("input")
+
+        loginBtn.onclick = function () {
+
+            inputs.forEach(inp => {
+
+                if (inp.value === "") {
+                    alert("Hər hansı xana boş ola bilməz!")
+                } else {
+                    loginPage.classList.add("hidden");
+                    homePage.classList.remove("hidden");
+                }
+            })
+        };
+
+        logoutBtn.onclick = function () {
+            homePage.classList.add("hidden");
+            loginPage.classList.remove("hidden");
+            inputs.forEach(inp => {
+                inp.value = ""
+            });
+        };
+
+        const infoBtn = document.getElementById("info");
+        const infoDiv = document.getElementById("infoDiv")
+        const username = document.querySelector(".username");
+        const password = document.querySelector(".password")
+
+        infoBtn.addEventListener("click", () => {
+            loginPage.classList.add("hidden");
+            homePage.classList.add("hidden");
+            infoDiv.classList.remove("hidden");
+
+            inputs.forEach((inp, index) => {
+
+                if (index === 0) {
+                    username.innerHTML += inp.value;
+                } else {
+                    password.innerHTML += inp.value;
+                }
+
+                inp.style.fontWeight = "bold"
+            })
+        })
+    </script>
+
+</body>
+
+</html>
